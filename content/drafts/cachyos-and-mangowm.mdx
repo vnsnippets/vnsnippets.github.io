@@ -346,3 +346,10 @@ sudo mkinitcpio -P
 # Always run when modifying GRUB
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
+
+### Troubleshooting delayed boot up
+```bash
+# Disable NetworkManager waiting for connection
+sudo systemctl disable NetworkManager-wait-online.service
+sudo systemctl mask NetworkManager-wait-online.service
+```
