@@ -310,6 +310,30 @@ gsettings set org.gnome.desktop.interface cursor-size 24
 ```
 
 ```bash
+# Setting GTK theme
+-------------------------------
+# Place theme in ~/.local/share/themes/YourThemeName/
+# Set your core GTK theme name
+gsettings set org.gnome.desktop.interface gtk-theme "YourThemeName"
+
+# Force the global dark mode preference (Crucial for GTK4 & Libadwaita apps)
+gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
+
+# Create or edit ~/.config/gtk-3.0/settings.ini
+[Settings]
+gtk-theme-name=YourThemeName
+gtk-application-prefer-dark-theme=1
+
+# Create or edit ~/.config/gtk-4.0/settings.ini
+[Settings]
+gtk-theme-name=YourThemeName
+gtk-application-prefer-dark-theme=1
+
+# Flatpak applications are sandboxed and cannot read your ~/.local/share/themes/ directory by default
+flatpak override --user --filesystem=$HOME/.local/share/themes:ro --env=GTK_THEME=YourThemeName
+```
+
+```bash
 # Setting micro color scheme
 -------------------------------
 # Place .micro file in ~/.config/micro/colorschemes/
