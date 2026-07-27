@@ -288,3 +288,61 @@ Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
 Hi <your-github-username>! You've successfully authenticated, but GitHub does not provide shell access.
 
 And you are good to go.
+
+```bash
+# Setting cursor theme
+-----------------------------
+# Place theme in ~/.local/share/icons/YourThemeName
+# Place theme in /usr/share/icons/YourThemeName
+
+# ~/.config/mango/config.conf
+env = XCURSOR_THEME,BibataModernIce
+env = XCURSOR_SIZE,24
+
+#/usr/share/icons/default/index.theme
+#~/.local/share/icons/default/index.theme
+[Icon Theme]
+Inherits=YourThemeName
+
+# Run commands
+gsettings set org.gnome.desktop.interface cursor-theme "YourThemeName"
+gsettings set org.gnome.desktop.interface cursor-size 24
+```
+
+```bash
+# Setting micro color scheme
+-------------------------------
+# Place .micro file in ~/.config/micro/colorschemes/
+# > Open micro
+# > Press Ctrl + E
+# Run
+set colorscheme yourthemename
+```
+
+```bash
+# Setting GRUB theme
+------------------------------
+sudo cp -r /path/to/YourThemeFolder /usr/share/grub/themes/
+sudo micro /etc/default/grub
+
+# Set the following line
+# GRUB_THEME="/usr/share/grub/themes/YourThemeFolder/theme.txt"
+
+# Setting plymouth splash theme
+sudo cp -r /path/to/YourThemeFolder /usr/share/plymouth/themes/
+sudo plymouth-set-default-theme -R YourThemeFolder
+
+## Configuring GRUB for Plymouth
+sudo micro /etc/default/grub
+
+## Ensure the following is part of GRUB_CMDLINE_LINUX_DEFAULT
+GRUB_CMDLINE_LINUX_DEFAULT="... quiet splash udev.log_priority=3 loglevel=3 ..."
+
+## Ensure Plymouth is hooked in early in the pipeline
+sudo micro /etc/mkinitcpio.conf
+# HOOKS=(base systemd microcode kms autodetect modconf plymouth ...)
+sudo mkinitcpio -P
+
+# Always run when modifying GRUB
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+```
