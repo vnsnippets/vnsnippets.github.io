@@ -2,7 +2,10 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ "master" ]
+    branches:
+      - master
+    paths-ignore:
+      - content/drafts/**
   workflow_dispatch:
 
 # Grant permissions necessary to orchestrate Pages deployments
