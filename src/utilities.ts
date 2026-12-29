@@ -1,8 +1,38 @@
 import Site from "Content:/site.json";
-import type { CollectionTypes, PageMetadata } from "./types";
 import { getCollection } from "astro:content";
+import { hydrateOrganizations, hydrateRepositories } from "Services:/GitHubService";
+import type {
+    CollectionTypes,
+    GitHubOrganization,
+    GitHubRepository,
+    GitHubSiteData,
+    PageMetadata,
+} from "./types";
 
 export const SiteSettings = Site;
+
+export const GetGitHubSettings = async (): Promise<GitHubSiteData> => {
+    const github = (SiteSettings as typeof SiteSettings & { GitHub?: Partial<GitHubSiteData> }).GitHub;
+    const username = github?.Username ?? "";
+
+    const rawRepos = (github?.Repositories ?? []) as GitHubRepository[];
+    const rawOrgs = (github?.Organizations ?? []) as GitHubOrganization[];
+
+    const [Repositories, Organizations] = await Promise.all([
+        hydrateRepositories(rawRepos),
+        hydrateOrganizations(rawOrgs),
+    ]);
+
+    return {
+        Username: username,
+        ProfileUrl: github?.ProfileUrl ?? (username ? `https://github.com/${username}` : ""),
+        Bio: github?.Bio,
+        RepositoriesSectionTitle: github?.RepositoriesSectionTitle ?? "Selected Repositories",
+        OrganizationsSectionTitle: github?.OrganizationsSectionTitle ?? "Organizations",
+        Repositories,
+        Organizations,
+    };
+};
 
 export const GetPageProperties = <T extends Record<string, any>>(path: string) => {
     const pages = SiteSettings.Pages as unknown as Record<string, { Metadata: PageMetadata } & T>;

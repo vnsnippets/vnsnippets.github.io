@@ -1,13 +1,44 @@
 ---
 import NavigationView from "Views:/NavigationView.astro";
-import { GetPageProperties } from "../utilities";
+import GitHubShowcase from "Partials:/GitHubShowcase.astro";
+import { GetGitHubSettings, GetPageProperties } from "../utilities";
 
 const { Metadata: pagemetadata } = GetPageProperties(Astro.url.pathname);
+const github = await GetGitHubSettings();
 ---
 
 <NavigationView {...pagemetadata} container={true}>
-    <div class="grid gap-4 max-w-xl mx-auto text-center mb-12">
-        <h1 class="text-xl font-bold text-ink-default">{pagemetadata.Title}</h1>
-        <p class="text-base text-ink-soft">{pagemetadata.Description}</p>
+    <div class="relative grid gap-12 py-6 sm:py-10">
+        <header class="grid gap-4 max-w-xl mx-auto text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold text-ink-default">
+                {pagemetadata.Title}
+            </h1>
+            <p class="text-base text-ink-soft leading-relaxed">
+                {pagemetadata.Description}
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a
+                    href="/articles"
+                    class="rounded-md border border-paint-surface bg-paint-mantle px-4 py-2 text-sm font-medium text-ink-subtext hover:text-ink-default hover:border-ink-muted"
+                >
+                    Read the blog
+                </a>
+            </div>
+        </header>
+
+        <div class="flex items-center gap-4">
+            <div class="h-px flex-1 bg-linear-to-r from-transparent via-paint-surface to-paint-surface"></div>
+            <span class="h-1.5 w-1.5 rotate-45 border border-ink-accent/60 bg-paint-base"></span>
+            <div class="h-px flex-1 bg-linear-to-l from-transparent via-paint-surface to-paint-surface"></div>
+        </div>
+
+        <GitHubShowcase
+            repositoriesTitle={github.RepositoriesSectionTitle}
+            organizationsTitle={github.OrganizationsSectionTitle}
+            repositories={github.Repositories}
+            organizations={github.Organizations}
+            profileUrl={github.ProfileUrl}
+            username={github.Username}
+        />
     </div>
 </NavigationView>

@@ -26,6 +26,30 @@ export type NavigationItem = {
     Icon?: string;
 }
 
+export type GitHubRepository = {
+    Name: string;
+    Url: string;
+    Description?: string;
+    Language?: string;
+}
+
+export type GitHubOrganization = {
+    Name: string;
+    Url: string;
+    Description?: string;
+    Avatar?: string;
+}
+
+export type GitHubSiteData = {
+    Username: string;
+    ProfileUrl: string;
+    Bio?: string;
+    RepositoriesSectionTitle?: string;
+    OrganizationsSectionTitle?: string;
+    Repositories: GitHubRepository[];
+    Organizations: GitHubOrganization[];
+}
+
 export type ArticleFrontmatter = {
     Title: string
     Caption: string
@@ -38,9 +62,6 @@ export type ArticleFrontmatter = {
     file: string,
     url: string | undefined
 }
-// export type ArticleWithURL = CollectionEntry<'Articles'> & {
-//     url: string;
-// };
 
 export namespace CollectionTypes {
     export type Article = CollectionEntry<"Articles">

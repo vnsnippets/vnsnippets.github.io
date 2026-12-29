@@ -35,12 +35,10 @@
             "Label": "LinkedIn"
         }
     ],
-
     "Navigation": {
         "Name": "Vidush H. Namah",
         "Description": "With a blend of creativity and precision, I craft digital solutions that bridge the gap between imagination and reality. Away from my screens, photography is my escape — a way to freeze time, evoke emotions, and tell stories."
     },
-    
     "Articles": {
         "RelatedArticlesTitle": "Recently posted articles",
         "PublishedDateTitle": "Date",
@@ -50,6 +48,37 @@
         "SeriesDefaultValue": "Article",
         "DefaultPath": "/articles",
         "SeriesPagePath": "/articles/series"
+    },
+    "GitHub": {
+        "Username": "vnsnippets",
+        "ProfileUrl": "https://github.com/vnsnippets",
+        "Bio": "The goal is not to master technology, but to challenge my limits, grow and innovate through technology.",
+        "RepositoriesSectionTitle": "Repository Showcase",
+        "OrganizationsSectionTitle": "Organizations",
+        "Repositories": [
+            {
+                "Name": "qt-plugin-network-monitor",
+                "Url": "https://github.com/vnsnippets/qt-plugin-network-monitor"
+            },
+            {
+                "Name": "firebase-ext-firestore-iam",
+                "Url": "https://github.com/vnsnippets/firebase-ext-firestore-iam"
+            },
+            {
+                "Name": "experiments",
+                "Url": "https://github.com/vnsnippets/experiments"
+            },
+            {
+                "Name": "vnsnippets.github.io",
+                "Url": "https://github.com/vnsnippets/vnsnippets.github.io"
+            }
+        ],
+        "Organizations": [
+            {
+                "Name": "orion-next",
+                "Url": "https://github.com/orion-next"
+            }
+        ]
     },
     "Pages": {
         "/": {

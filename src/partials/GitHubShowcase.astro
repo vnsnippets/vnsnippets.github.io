@@ -1,0 +1,109 @@
+---
+import type { GitHubOrganization, GitHubRepository } from "../types";
+
+interface Props {
+    repositoriesTitle?: string;
+    organizationsTitle?: string;
+    repositories: GitHubRepository[];
+    organizations: GitHubOrganization[];
+    profileUrl: string;
+    username: string;
+}
+
+const {
+    repositoriesTitle = "Selected Repositories",
+    organizationsTitle = "Organizations",
+    repositories,
+    organizations,
+    profileUrl,
+    username,
+} = Astro.props;
+---
+
+<section class="grid gap-10">
+    {repositories.length > 0 && (
+        <div class="grid gap-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-paint-surface pb-2">
+                <h2 class="text-lg text-ink-default">{repositoriesTitle}</h2>
+                <a
+                    href={`${profileUrl}?tab=repositories`}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="text-sm text-ink-muted hover:text-ink-accent"
+                >
+                    @{username}
+                </a>
+            </div>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {repositories.map((repo: GitHubRepository) => (
+                    <li class="rounded-lg border border-paint-surface bg-paint-mantle p-4 flex flex-col justify-between gap-3 hover:border-ink-muted">
+                        <div class="grid gap-1.5">
+                            <a
+                                href={repo.Url}
+                                target="_blank"
+                                rel="noreferrer"
+                                class="font-semibold text-ink-default hover:text-ink-accent break-all"
+                            >
+                                {repo.Name}
+                            </a>
+                            {repo.Description && (
+                                <p class="text-sm text-ink-subtext leading-relaxed">
+                                    {repo.Description}
+                                </p>
+                            )}
+                        </div>
+                        {repo.Language && (
+                            <span class="text-xs text-ink-muted">
+                                {repo.Language}
+                            </span>
+                        )}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    )}
+
+    {organizations.length > 0 && (
+        <div class="grid gap-4">
+            <div class="border-b border-paint-surface pb-2">
+                <h2 class="text-lg text-ink-default">{organizationsTitle}</h2>
+            </div>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {organizations.map((org: GitHubOrganization) => (
+                    <li class="rounded-lg border border-paint-surface bg-paint-mantle p-4 flex items-start gap-3 hover:border-ink-muted">
+                        {org.Avatar && (
+                            <span class="img-wrap rounded-md shrink-0">
+                                <img
+                                    src={org.Avatar}
+                                    alt={org.Name}
+                                    width="40"
+                                    height="40"
+                                    loading="lazy"
+                                    onload="this.classList.add('loaded')"
+                                    class="size-10 object-cover"
+                                />
+                            </span>
+                        )}
+                        <div class="grid gap-1 min-w-0">
+                            <a
+                                href={org.Url}
+                                target="_blank"
+                                rel="noreferrer"
+                                class="font-semibold text-ink-default hover:text-ink-accent truncate"
+                            >
+                                {org.Name}
+                            </a>
+                            {org.Description && (
+                                <p class="text-sm text-ink-subtext leading-relaxed">
+                                    {org.Description}
+                                </p>
+                            )}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    )}
+</section>

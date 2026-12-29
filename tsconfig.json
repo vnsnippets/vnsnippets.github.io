@@ -11,6 +11,7 @@
         "paths": {
             "Views:/*": ["./src/views/*"],
             "Partials:/*": ["./src/partials/*"],
+            "Services:/*": ["./src/services/*"], 
             "Assets:/*": ["./src/assets/*"], 
             "Content:/*": ["./content/*"], 
         }
