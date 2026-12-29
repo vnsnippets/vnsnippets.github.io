@@ -80,7 +80,8 @@
         "Organizations": [
             {
                 "Name": "The Code Drops",
-                "Url": "https://github.com/thecodedrops"
+                "Url": "https://github.com/thecodedrops",
+                "Description": "Collection of officially supported and distribution-ready projects."
             }
         ]
     },
