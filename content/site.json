@@ -57,8 +57,12 @@
         "OrganizationsSectionTitle": "Organizations",
         "Repositories": [
             {
-                "Name": "qt-plugin-network-monitor",
-                "Url": "https://github.com/vnsnippets/qt-plugin-network-monitor"
+                "Name": "cachyos-rice",
+                "Url": "https://github.com/thecodedrops/cachyos-rice"
+            },
+            {
+                "Name": "gallery-studio",
+                "Url": "https://github.com/thecodedrops/gallery-studio"
             },
             {
                 "Name": "firebase-ext-firestore-iam",
@@ -75,8 +79,8 @@
         ],
         "Organizations": [
             {
-                "Name": "orion-next",
-                "Url": "https://github.com/orion-next"
+                "Name": "The Code Drops",
+                "Url": "https://github.com/thecodedrops"
             }
         ]
     },
